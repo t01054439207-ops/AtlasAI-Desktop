@@ -1,0 +1,33 @@
+{
+  "name": "atlasai-desktop",
+  "version": "1.0.2",
+  "description": "AtlasAI Desktop",
+  "main": "src/main.js",
+  "author": "AtlasAI",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg zip"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.atlasai.desktop",
+    "productName": "AtlasAI Desktop",
+    "directories": {"output": "release", "buildResources": "assets"},
+    "files": ["src/**/*", "package.json"],
+    "asar": true,
+    "mac": {"category": "public.app-category.productivity", "target": ["dmg", "zip"]},
+    "win": {"target": [{"target": "nsis", "arch": ["x64"]}]},
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AtlasAI Desktop"
+    }
+  }
+}
