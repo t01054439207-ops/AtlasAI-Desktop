@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win nsis",
-    "dist:mac": "electron-builder --mac dmg zip"
+    "dist:mac": "electron-builder --mac dmg zip --publish never"
   },
   "devDependencies": {
     "electron": "^40.0.0",
@@ -17,11 +17,32 @@
   "build": {
     "appId": "com.atlasai.desktop",
     "productName": "AtlasAI Desktop",
-    "directories": {"output": "release", "buildResources": "assets"},
-    "files": ["src/**/*", "package.json"],
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
     "asar": true,
-    "mac": {"category": "public.app-category.productivity", "target": ["dmg", "zip"]},
-    "win": {"target": [{"target": "nsis", "arch": ["x64"]}]},
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
