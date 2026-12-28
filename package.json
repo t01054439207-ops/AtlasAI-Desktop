@@ -31,7 +31,8 @@
       "target": [
         "dmg",
         "zip"
-      ]
+      ],
+      "icon": "icon.icns"
     },
     "win": {
       "target": [
@@ -41,7 +42,8 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "icon": "icon.ico"
     },
     "nsis": {
       "oneClick": false,
